@@ -161,7 +161,7 @@ paths:
               example:
                 resultado: criada
                 ocorrencia:
-                  id: 112
+                  id: 9c0e7a55-2b1f-4d3e-a6c8-71f4d2e9b013
                   categoria: buraco
                   descricao: Buraco fundo junto à passadeira
                   localizacao: { lat: 40.281, lng: -7.504, precisao: 8 }
@@ -191,7 +191,7 @@ paths:
                   value:
                     resultado: reforcada
                     ocorrencia:
-                      id: 87
+                      id: 3f6d2b1e-9a4c-4c7e-8f2d-5b1a9e0c7d42
                       categoria: buraco
                       descricao: Buraco na faixa da direita
                       localizacao: { lat: 40.28105, lng: -7.50405, precisao: 12 }
@@ -205,7 +205,7 @@ paths:
                   value:
                     resultado: ja-comunicada
                     ocorrencia:
-                      id: 87
+                      id: 3f6d2b1e-9a4c-4c7e-8f2d-5b1a9e0c7d42
                       categoria: buraco
                       descricao: Buraco na faixa da direita
                       localizacao: { lat: 40.28105, lng: -7.50405, precisao: 12 }
@@ -221,6 +221,8 @@ paths:
           $ref: '#/components/responses/NaoIdentificado'
         '409':
           $ref: '#/components/responses/ConflitoIdempotencia'
+        '503':
+          $ref: '#/components/responses/Indisponivel'
         default:
           $ref: '#/components/responses/ErroGenerico'
 
@@ -286,7 +288,9 @@ paths:
                 $ref: '#/components/schemas/Erro'
               example:
                 codigo: 410
-                mensagem: A ocorrência 87 já foi resolvida. Comunique o problema como nova ocorrência.
+                mensagem: A ocorrência já foi resolvida. Comunique o problema como nova ocorrência.
+        '503':
+          $ref: '#/components/responses/Indisponivel'
         default:
           $ref: '#/components/responses/ErroGenerico'
 
@@ -411,11 +415,11 @@ components:
       name: id
       in: path
       required: true
-      description: Identificador da ocorrência.
+      description: Identificador da ocorrência (UUID gerado pelo servidor).
       schema:
-        type: integer
-        minimum: 1
-      example: 87
+        type: string
+        format: uuid
+      example: 3f6d2b1e-9a4c-4c7e-8f2d-5b1a9e0c7d42
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -455,10 +459,10 @@ components:
 
   headers:
     LocationOcorrencia:
-      description: URL da ocorrência criada ou reforçada, por exemplo `/v1/ocorrencias/87`.
+      description: URL da ocorrência criada ou reforçada.
       schema:
         type: string
-      example: /v1/ocorrencias/87
+      example: /v1/ocorrencias/3f6d2b1e-9a4c-4c7e-8f2d-5b1a9e0c7d42
     IdempotentReplayed:
       description: Presente só quando a resposta é a repetição de um pedido já processado com a mesma `Idempotency-Key`.
       schema:
@@ -509,7 +513,7 @@ components:
             codigo: 401
             mensagem: É necessário o cabeçalho X-Cidadao com um UUID.
     NaoEncontrada:
-      description: A ocorrência (ou a sua fotografia) não existe.
+      description: A ocorrência não existe (ou não tem fotografia).
       headers:
         Cache-Control:
           $ref: '#/components/headers/CacheControlNoStore'
@@ -519,7 +523,7 @@ components:
             $ref: '#/components/schemas/Erro'
           example:
             codigo: 404
-            mensagem: A ocorrência 999 não existe.
+            mensagem: A ocorrência 3f6d2b1e-9a4c-4c7e-8f2d-5b1a9e0c7d42 não existe.
     ConflitoIdempotencia:
       description: A `Idempotency-Key` já foi usada por este cidadão com um corpo diferente.
       headers:
@@ -532,15 +536,33 @@ components:
           example:
             codigo: 409
             mensagem: A Idempotency-Key já foi usada com um corpo diferente.
-    ErroGenerico:
-      description: Erro não previsto, operação ainda não implementada (501) ou servidor indisponível (503).
+    Indisponivel:
+      description: Servidor temporariamente indisponível; nada foi executado. Repetir depois de `Retry-After` segundos, com a mesma `Idempotency-Key`.
+      headers:
+        Retry-After:
+          description: Segundos a esperar antes de repetir.
+          schema:
+            type: integer
+            minimum: 0
+          example: 2
+        Cache-Control:
+          $ref: '#/components/headers/CacheControlNoStore'
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Erro'
           example:
-            codigo: 501
-            mensagem: 'Operação ainda não implementada: GET /v1/categorias.'
+            codigo: 503
+            mensagem: Serviço temporariamente indisponível. Tente de novo dentro de 2 s.
+    ErroGenerico:
+      description: Erro não previsto (500).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+          example:
+            codigo: 500
+            mensagem: Erro interno do servidor.
 
   schemas:
     CodigoCategoria:
@@ -590,10 +612,11 @@ components:
       required: [id, categoria, descricao, localizacao, temFotografia, estado, comunicacoes, criadaEm, atualizadaEm, versao]
       properties:
         id:
-          type: integer
-          minimum: 1
+          type: string
+          format: uuid
           readOnly: true
-          example: 87
+          description: Identificador gerado pelo servidor com crypto.randomUUID().
+          example: 3f6d2b1e-9a4c-4c7e-8f2d-5b1a9e0c7d42
         categoria:
           $ref: '#/components/schemas/CodigoCategoria'
         descricao:
@@ -649,15 +672,15 @@ components:
           type: array
           description: Ocorrências candidatas que o cidadão disse não serem esta («É outra»); o servidor não funde nelas.
           items:
-            type: integer
-            minimum: 1
+            type: string
+            format: uuid
           uniqueItems: true
           maxItems: 5
       example:
         categoria: buraco
         descricao: Buraco fundo junto à passadeira
         localizacao: { lat: 40.281, lng: -7.504, precisao: 8 }
-        recusadas: [87]
+        recusadas: [3f6d2b1e-9a4c-4c7e-8f2d-5b1a9e0c7d42]
 
     NovoReforco:
       type: object
