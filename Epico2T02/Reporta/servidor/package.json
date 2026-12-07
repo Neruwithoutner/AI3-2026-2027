@@ -1,0 +1,17 @@
+{
+  "name": "reporta-servidor",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Reporta: servidor Express da API /v1 e da PWA (sprint 2: servidor)",
+  "main": "servidor.js",
+  "scripts": {
+    "start": "node --env-file=.env servidor.js",
+    "test": "node --test testes/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

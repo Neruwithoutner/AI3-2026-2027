@@ -1,0 +1,4 @@
+node_modules/
+.env
+# Dados do servidor (ocorrências, chaves de idempotência e fotografias): gerados em execução.
+dados/
