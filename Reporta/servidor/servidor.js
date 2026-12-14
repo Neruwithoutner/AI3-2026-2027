@@ -278,9 +278,13 @@ app.use(express.static(path.join(__dirname, 'public'), {
 
 app.use((req, res) => enviarErro(res, 404, `Recurso inexistente: ${req.method} ${req.originalUrl}.`));
 
-// Erros: JSON inválido ou corpo grande demais → 400; o resto → 500.
+// Erros: endereço com % mal formado (por exemplo, %ID% por preencher) → 404; JSON inválido ou corpo
+// grande demais → 400; o resto → 500.
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
+  if (err instanceof URIError) {
+    return enviarErro(res, 404, `Recurso inexistente: o endereço ${req.originalUrl} não é válido.`);
+  }
   if (err.type === 'entity.parse.failed') return enviarErro(res, 400, 'O corpo do pedido não é JSON válido.');
   if (err.type === 'entity.too.large') {
     return enviarErro(res, 400, 'O corpo do pedido é demasiado grande.',

@@ -209,8 +209,28 @@ async function gravarPendente(dados) {
   pedirSync();
 }
 
+// Pede ao browser que não apague o IndexedDB (pendentes por enviar) quando faltar espaço.
+// O resultado fica no rodapé e na consola, para o registo.
+async function pedirPersistencia() {
+  const saida = $('estado-armazenamento');
+  if (!navigator.storage?.persist) {
+    saida.textContent = 'persist() não suportado';
+    return;
+  }
+  try {
+    const jaEra = await navigator.storage.persisted();
+    const concedida = jaEra || await navigator.storage.persist();
+    saida.textContent = concedida ? 'persistente' : 'não persistente (o browser pode apagá-lo)';
+    console.info(`[armazenamento] persisted() antes: ${jaEra}; persist(): ${concedida}`);
+  } catch (erro) {
+    saida.textContent = 'erro ao pedir persistência';
+    console.warn('[armazenamento]', erro);
+  }
+}
+
 async function arrancar() {
   mostrarLigacao();
+  pedirPersistencia();
   window.addEventListener('online', () => { mostrarLigacao(); pedirSync(); });
   window.addEventListener('offline', mostrarLigacao);
   document.addEventListener('visibilitychange', () => { if (document.hidden === false) pedirSync(); });

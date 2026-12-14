@@ -1,13 +1,13 @@
 // Reporta · service worker.
 //
-//   interface (HTML, CSS, JS, manifesto, ícones, Leaflet)  cache-first, cache interface-v1
+//   interface (HTML, CSS, JS, manifesto, ícones, Leaflet)  cache-first, cache interface-v2
 //   /v1/…                                                  nunca passa pela Cache API (só rede)
 //   mosaicos do mapa (tile.openstreetmap.org)              network-only
 //   sync 'sincronizar-reporta' e mensagem { tipo: 'sincronizar' } → executarSincronizacao()
 
 importScripts('/bd.js', '/sincronizacao.js');
 
-const CACHE_INTERFACE = 'interface-v1';
+const CACHE_INTERFACE = 'interface-v2';
 const ETIQUETA_SYNC = 'sincronizar-reporta';
 const INTERFACE = [
   '/',
