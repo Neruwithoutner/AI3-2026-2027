@@ -191,11 +191,13 @@ function escolherCandidata(candidatas, nomes) {
       const esta = document.createElement('button');
       esta.type = 'button';
       esta.textContent = 'É esta';
+      esta.setAttribute('aria-label', `É esta: ${titulo.textContent}, n.º ${ocorrencia.id.slice(0, 8)}`);
       esta.onclick = () => terminar({ tipo: 'reforco', ocorrencia });
       const outra = document.createElement('button');
       outra.type = 'button';
       outra.className = 'secundario';
       outra.textContent = 'É outra';
+      outra.setAttribute('aria-label', `É outra: não é a n.º ${ocorrencia.id.slice(0, 8)}`);
       outra.onclick = () => {
         recusadas.push(ocorrencia.id);
         li.remove();

@@ -43,6 +43,7 @@
 
         <fieldset>
           <legend>Fotografia <span class="ajuda">(opcional)</span></legend>
+          <label for="fotografia" class="ajuda">Tirar ou escolher uma fotografia (é reduzida até 300 KB)</label>
           <input type="file" id="fotografia" accept="image/*" capture="environment">
           <div id="fotografia-previa" class="fotografia-previa" hidden>
             <img id="fotografia-imagem" alt="Pré-visualização da fotografia">
@@ -90,7 +91,8 @@
   </main>
 
   <footer class="rodape">
-    <p>Cidadão: <span id="cidadao">…</span> · Service worker: <span id="estado-sw">a registar…</span></p>
+    <p>Cidadão: <span id="cidadao">…</span> · Service worker: <span id="estado-sw">a registar…</span>
+      · Armazenamento: <span id="estado-armazenamento">a verificar…</span></p>
   </footer>
 </body>
 </html>
