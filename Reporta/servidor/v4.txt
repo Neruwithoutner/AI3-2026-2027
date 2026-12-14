@@ -1,0 +1,1 @@
+{"resultado":"criada","ocorrencia":{"id":"85a36ad3-4367-4aee-8316-772d8a7d10ca","categoria":"outro","descricao":"Teste de versoes numero 4","localizacao":{"lat":40.7,"lng":-7.94,"precisao":5},"temFotografia":false,"estado":"aberta","comunicacoes":1,"criadaEm":"2026-12-07T14:17:15Z","atualizadaEm":"2026-12-07T14:17:15Z","versao":14}}
