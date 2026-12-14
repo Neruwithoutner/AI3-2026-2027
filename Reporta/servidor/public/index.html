@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporta</title>
+  <meta name="description" content="Comunique um problema na via pública com fotografia e localização, com ou sem ligação.">
+  <meta name="theme-color" content="#ea580c">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icones/icone-192.png">
+  <link rel="apple-touch-icon" href="/icones/icone-192.png">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/estilos.css">
+  <!-- Scripts clássicos: bd.js é partilhado com o service worker; Leaflet é a única biblioteca. -->
+  <script src="/bd.js"></script>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <img src="/icones/icone-192.png" alt="" width="40" height="40">
+    <div>
+      <h1>Reporta</h1>
+      <p class="subtitulo">Problemas na via pública</p>
+    </div>
+    <p id="estado-ligacao" class="estado-ligacao" role="status" aria-live="polite">A verificar…</p>
+  </header>
+
+  <main>
+    <!-- ---------- Formulário ---------- -->
+    <section class="cartao" aria-labelledby="titulo-comunicar" id="seccao-formulario">
+      <h2 id="titulo-comunicar">Comunicar um problema</h2>
+      <form id="formulario" novalidate>
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria" required>
+          <option value="">Escolher…</option>
+        </select>
+
+        <label for="descricao">Descrição <span class="ajuda">(10 a 500 caracteres)</span></label>
+        <textarea id="descricao" name="descricao" rows="3" minlength="10" maxlength="500" required
+          placeholder="Por exemplo: buraco fundo junto à passadeira"></textarea>
+        <p class="contador"><span id="contador-descricao">0</span>/500</p>
+
+        <fieldset>
+          <legend>Fotografia <span class="ajuda">(opcional)</span></legend>
+          <input type="file" id="fotografia" accept="image/*" capture="environment">
+          <div id="fotografia-previa" class="fotografia-previa" hidden>
+            <img id="fotografia-imagem" alt="Pré-visualização da fotografia">
+            <p id="fotografia-info"></p>
+            <button type="button" id="fotografia-remover" class="secundario">Remover fotografia</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Localização</legend>
+          <button type="button" id="obter-localizacao" class="secundario">Usar a minha localização</button>
+          <p id="localizacao-info" class="ajuda">Ainda sem localização.</p>
+          <p id="aviso-precisao" class="aviso" role="alert" hidden></p>
+          <div id="mapa" class="mapa" hidden></div>
+          <p id="mapa-indisponivel" class="ajuda" hidden>
+            Sem rede, o mapa não está disponível. A localização do GPS é guardada na mesma;
+            pode indicar o sítio exato na descrição.
+          </p>
+        </fieldset>
+
+        <p id="erros-formulario" class="erro" role="alert"></p>
+        <button type="submit" id="botao-comunicar">Comunicar</button>
+      </form>
+    </section>
+
+    <!-- ---------- Candidatas ---------- -->
+    <section class="cartao" aria-labelledby="titulo-candidatas" id="seccao-candidatas" hidden>
+      <h2 id="titulo-candidatas">Já foi comunicado?</h2>
+      <p class="ajuda">Encontrámos problemas parecidos perto de si. Se for o mesmo, escolha «É esta».</p>
+      <ul id="lista-candidatas" class="lista"></ul>
+      <button type="button" id="cancelar-candidatas" class="secundario">Cancelar</button>
+    </section>
+
+    <!-- ---------- As minhas comunicações ---------- -->
+    <section class="cartao" aria-labelledby="titulo-minhas">
+      <div class="cabecalho-seccao">
+        <h2 id="titulo-minhas">As minhas comunicações</h2>
+        <button type="button" id="sincronizar" class="secundario">Sincronizar</button>
+      </div>
+      <p id="sincronizacao" class="sincronizacao" role="status" aria-live="polite"></p>
+      <ul id="lista" class="lista">
+        <li class="vazio">Ainda não há comunicações.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Cidadão: <span id="cidadao">…</span> · Service worker: <span id="estado-sw">a registar…</span></p>
+  </footer>
+</body>
+</html>

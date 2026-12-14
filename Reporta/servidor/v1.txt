@@ -1,0 +1,1 @@
+{"resultado":"criada","ocorrencia":{"id":"b9c5445f-a997-469f-a11a-bf6850dddcd3","categoria":"outro","descricao":"Teste de versoes numero 1","localizacao":{"lat":40.7,"lng":-7.91,"precisao":5},"temFotografia":false,"estado":"aberta","comunicacoes":1,"criadaEm":"2026-12-07T14:17:15Z","atualizadaEm":"2026-12-07T14:17:15Z","versao":11}}

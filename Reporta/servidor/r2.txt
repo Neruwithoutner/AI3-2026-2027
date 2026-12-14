@@ -1,0 +1,11 @@
+HTTP/1.1 201 Created
+Location: /v1/ocorrencias/4fdd4509-40fb-4fdb-8c8e-6a72a15f1aa1
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Content-Length: 341
+ETag: W/"155-0T60a5XSXFq/eu/SVb8zHpJa0n8"
+Date: Mon, 07 Dec 2026 13:32:30 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"resultado":"criada","ocorrencia":{"id":"4fdd4509-40fb-4fdb-8c8e-6a72a15f1aa1","categoria":"buraco","descricao":"Cova funda na Avenida Europa","localizacao":{"lat":40.69005,"lng":-7.93,"precisao":5},"temFotografia":false,"estado":"aberta","comunicacoes":1,"criadaEm":"2026-12-07T13:32:30Z","atualizadaEm":"2026-12-07T13:32:30Z","versao":8}}
